@@ -541,8 +541,8 @@ export function BudgetsScreen() {
             >
               Monthly limit (INR)
             </label>
-            <div className="flex items-baseline gap-2">
-              <span className="heading-4 text-[var(--text-primary)]">₹</span>
+            <div className="flex min-w-0 items-baseline gap-2">
+              <span className="heading-4 shrink-0 text-[var(--text-primary)]">₹</span>
               <input
                 id="budget-amount"
                 type="text"
@@ -554,7 +554,7 @@ export function BudgetsScreen() {
                   setAmountRaw(clean);
                   setError(null);
                 }}
-                className="heading-4 tabular-nums-money w-full bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+                className="heading-4 tabular-nums-money min-w-0 flex-1 w-full bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
               />
             </div>
           </div>

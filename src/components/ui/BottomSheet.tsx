@@ -58,7 +58,7 @@ export function BottomSheet({
 
       {/* Sheet container */}
       <div
-        className={`animate-sheet-enter relative z-10 flex max-h-[92dvh] w-full ${maxWidthClass} flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-2xl`}
+        className={`animate-sheet-enter relative z-10 flex max-h-[92%] w-full max-w-full ${maxWidthClass} flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-2xl`}
       >
         {/* iOS Drag Indicator */}
         <div className="flex justify-center pt-3 pb-1 sm:hidden" aria-hidden="true">
@@ -86,7 +86,7 @@ export function BottomSheet({
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto overscroll-contain touch-pan-y px-4 pb-4 sm:px-6">
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y px-4 pb-4 sm:px-6">
           {children}
         </div>
 

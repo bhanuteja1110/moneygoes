@@ -359,7 +359,7 @@ export function RecurringManagerSheet({
             )}
           </div>
         ) : (
-          <form id="recurring-form" onSubmit={handleSave} className="space-y-4 pt-1">
+          <form id="recurring-form" onSubmit={handleSave} className="w-full max-w-full overflow-x-hidden space-y-4 pt-1">
             {/* Expense vs Income */}
             <div className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] p-1">
               {(["expense", "income"] as const).map((t) => (

@@ -289,7 +289,7 @@ export function TransactionSheet({
         <form
           id="transaction-form"
           onSubmit={handleSubmit}
-          className="space-y-4 pt-1"
+          className="w-full max-w-full overflow-x-hidden space-y-4 pt-1"
           noValidate
         >
           {/* Segmented Type Toggle */}
@@ -334,9 +334,9 @@ export function TransactionSheet({
             >
               Amount (INR)
             </label>
-            <div className="flex items-baseline gap-2">
+            <div className="flex min-w-0 items-baseline gap-2">
               <span
-                className={`heading-3 select-none ${
+                className={`heading-3 shrink-0 select-none ${
                   type === "income"
                     ? "text-[var(--semantic-income)]"
                     : "text-[var(--text-primary)]"
@@ -354,17 +354,17 @@ export function TransactionSheet({
                 placeholder="0"
                 value={amountRaw}
                 onChange={(e) => handleAmountChange(e.target.value)}
-                className="heading-3 tabular-nums-money w-full bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+                className="heading-3 tabular-nums-money min-w-0 flex-1 w-full bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
               />
             </div>
-            <div className="mt-2 flex items-center justify-between">
-              <span className="caption-5 text-[var(--text-tertiary)] tabular-nums-money">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <span className="caption-5 min-w-0 truncate text-[var(--text-tertiary)] tabular-nums-money">
                 {parsedPreviewPaise
                   ? formatINR(parsedPreviewPaise)
-                  : "Enter rupees and optional paise"}
+                  : "Amount in rupees"}
               </span>
               {!editingTransaction && (
-                <div className="flex items-center gap-1">
+                <div className="flex shrink-0 items-center gap-1.5">
                   {[100, 500, 1000].map((quick) => (
                     <button
                       key={quick}
@@ -467,8 +467,8 @@ export function TransactionSheet({
                     </button>
                   ))}
                 </div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {CATEGORY_COLORS.slice(0, 8).map((col) => (
                       <button
                         key={col.key}
@@ -508,7 +508,7 @@ export function TransactionSheet({
                     key={cat.id}
                     type="button"
                     onClick={() => setCategoryId(cat.id)}
-                    className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-apple active:scale-[0.98] ${
+                    className={`flex min-w-0 w-full items-center gap-2 overflow-hidden rounded-xl border px-2.5 py-2 text-left transition-apple active:scale-[0.98] ${
                       selected
                         ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--accent-ink)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-surface-secondary)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
@@ -596,7 +596,7 @@ export function TransactionSheet({
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="body-2 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] transition-apple focus:border-[var(--border-strong)] focus:bg-[var(--bg-surface)] focus:outline-none"
+              className="body-2 block min-w-0 max-w-full w-full min-h-12 appearance-none rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] transition-apple focus:border-[var(--border-strong)] focus:bg-[var(--bg-surface)] focus:outline-none"
             />
           </div>
 

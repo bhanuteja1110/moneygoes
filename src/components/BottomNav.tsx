@@ -37,7 +37,7 @@ export function BottomNav({
   return (
     <>
       {/* Always-accessible Floating Add Transaction Button */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-fab-safe z-30 mx-auto flex max-w-xl justify-end px-4">
+      <div className="pointer-events-none absolute inset-x-0 bottom-fab-safe z-30 mx-auto flex max-w-xl justify-end px-4">
         <button
           type="button"
           onClick={onAddTransaction}
@@ -49,10 +49,10 @@ export function BottomNav({
         </button>
       </div>
 
-      {/* Apple iOS Translucent Bottom Tab Bar */}
+      {/* Apple iOS Translucent Bottom Tab Bar welded to bottom edge */}
       <nav
         aria-label="Main navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/88 backdrop-blur-xl pb-safe"
+        className="relative z-30 shrink-0 w-full border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 backdrop-blur-xl pb-safe"
       >
         <div className="mx-auto grid max-w-xl grid-cols-5 px-2 pt-2">
           {NAV_ITEMS.map(({ id, label, Icon }) => {

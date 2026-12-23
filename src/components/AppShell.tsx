@@ -169,12 +169,12 @@ export function AppShell() {
   ]);
 
   return (
-    <div className="fixed inset-0 flex h-[100dvh] w-full flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="fixed inset-0 flex w-full flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <ToastBanner toast={toast} onDismiss={dismissToast} />
 
       <div
         ref={scrollContainerRef}
-        className="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y"
+        className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         <main

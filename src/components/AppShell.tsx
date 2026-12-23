@@ -114,8 +114,30 @@ export function AppShell() {
     });
   }, []);
 
-  // Lock iOS Safari pinch-to-zoom and multi-touch gesture zoom so the app sticks to screen like a native app
+  // Lock iOS Safari pinch-to-zoom, multi-touch gesture zoom, and standalone full-screen height
   useEffect(() => {
+    const syncStandaloneHeight = () => {
+      const nav = window.navigator as Navigator & { standalone?: boolean };
+      const isStandalone =
+        nav.standalone === true ||
+        window.matchMedia("(display-mode: standalone)").matches;
+
+      if (isStandalone) {
+        const isPortrait = window.innerHeight >= window.innerWidth;
+        const physicalH = isPortrait
+          ? Math.max(window.screen.height, window.screen.width)
+          : Math.min(window.screen.height, window.screen.width);
+        const targetH = Math.max(window.innerHeight, physicalH);
+        document.documentElement.style.setProperty("--app-height", `${targetH}px`);
+      } else {
+        document.documentElement.style.removeProperty("--app-height");
+      }
+    };
+
+    syncStandaloneHeight();
+    window.addEventListener("resize", syncStandaloneHeight);
+    window.addEventListener("orientationchange", syncStandaloneHeight);
+
     const preventGesture = (e: Event) => {
       e.preventDefault();
     };
@@ -131,6 +153,8 @@ export function AppShell() {
     document.addEventListener("touchmove", preventMultiTouchZoom, { passive: false });
 
     return () => {
+      window.removeEventListener("resize", syncStandaloneHeight);
+      window.removeEventListener("orientationchange", syncStandaloneHeight);
       document.removeEventListener("gesturestart", preventGesture);
       document.removeEventListener("gesturechange", preventGesture);
       document.removeEventListener("gestureend", preventGesture);
@@ -169,7 +193,7 @@ export function AppShell() {
   ]);
 
   return (
-    <div className="fixed inset-0 flex w-full flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="app-shell flex flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <ToastBanner toast={toast} onDismiss={dismissToast} />
 
       <div

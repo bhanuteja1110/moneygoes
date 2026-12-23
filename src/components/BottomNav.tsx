@@ -49,12 +49,12 @@ export function BottomNav({
         </button>
       </div>
 
-      {/* Apple iOS Translucent Bottom Tab Bar welded to bottom edge */}
+      {/* Apple iOS Translucent Bottom Tab Bar welded to physical bottom edge */}
       <nav
         aria-label="Main navigation"
         className="relative z-30 shrink-0 w-full border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 backdrop-blur-xl pb-safe"
       >
-        <div className="mx-auto grid max-w-xl grid-cols-5 px-2 pt-2">
+        <div className="mx-auto grid max-w-xl grid-cols-5 px-2 pt-1.5">
           {NAV_ITEMS.map(({ id, label, Icon }) => {
             const active = activeTab === id;
             return (

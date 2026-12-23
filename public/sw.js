@@ -1,4 +1,4 @@
-const CACHE_VERSION = "moneygoes-v3";
+const CACHE_VERSION = "moneygoes-v4";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -6,7 +6,7 @@ const PRECACHE_URLS = [
   "/",
   "/manifest.webmanifest",
   "/apple-touch-icon.png",
-  "/icons/icon.svg",
+  "/icons/icon-180.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/apple-touch-icon.png",

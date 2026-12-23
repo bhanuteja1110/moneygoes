@@ -34,14 +34,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-      { url: "/icons/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png?v=4", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png?v=4", sizes: "512x512", type: "image/png" },
     ],
-    shortcut: [{ url: "/icons/icon-192.png", type: "image/png" }],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    shortcut: [{ url: "/icons/icon-192.png?v=4", type: "image/png" }],
   },
   openGraph: {
     title: "MoneyGoes — Personal Expense Tracker",
@@ -99,12 +95,7 @@ export default function RootLayout({
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/apple-touch-icon.png"
-        />
-        <link
-          rel="apple-touch-icon-precomposed"
-          sizes="180x180"
-          href="/apple-touch-icon.png"
+          href="/apple-touch-icon.png?v=4"
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

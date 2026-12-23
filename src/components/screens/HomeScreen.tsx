@@ -186,14 +186,14 @@ export function HomeScreen({
       {/* Financial Overview */}
       <section aria-label="Financial overview" className="space-y-3">
         {/* Hero Available Balance Card */}
-        <article className="surface-card rounded-3xl p-6">
+        <article className="surface-card rounded-3xl p-4 min-[390px]:p-6">
           <div className="flex items-start justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <p className="caption-1 text-[var(--text-secondary)]">
                 Available Balance
               </p>
               <p
-                className={`heading-3 tabular-nums-money mt-2 ${
+                className={`heading-4 min-[375px]:heading-3 tabular-nums-money mt-2 truncate ${
                   summary.availableBalancePaise < 0
                     ? "text-[var(--semantic-expense)]"
                     : "text-[var(--text-primary)]"
@@ -212,9 +212,9 @@ export function HomeScreen({
 
           {/* 3-metric inner grid: Income & Expenses side by side on iPhone, Savings full-width below (3 cols on sm+) */}
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <div className="surface-well rounded-2xl p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="caption-4 text-[var(--text-secondary)]">
+            <div className="surface-well min-w-0 rounded-2xl p-2.5 min-[360px]:p-3">
+              <div className="flex items-center justify-between gap-1">
+                <span className="caption-4 truncate text-[var(--text-secondary)]">
                   Total Income
                 </span>
                 <ArrowDownLeft
@@ -227,9 +227,9 @@ export function HomeScreen({
               </p>
             </div>
 
-            <div className="surface-well rounded-2xl p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="caption-4 text-[var(--text-secondary)]">
+            <div className="surface-well min-w-0 rounded-2xl p-2.5 min-[360px]:p-3">
+              <div className="flex items-center justify-between gap-1">
+                <span className="caption-4 truncate text-[var(--text-secondary)]">
                   Total Expenses
                 </span>
                 <ArrowUpRight
@@ -242,9 +242,9 @@ export function HomeScreen({
               </p>
             </div>
 
-            <div className="surface-well col-span-2 sm:col-span-1 rounded-2xl p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="caption-4 text-[var(--text-secondary)]">
+            <div className="surface-well min-w-0 col-span-2 sm:col-span-1 rounded-2xl p-3">
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="caption-4 truncate text-[var(--text-secondary)]">
                   Savings
                 </span>
                 <PiggyBank
@@ -269,9 +269,9 @@ export function HomeScreen({
 
       {/* Monthly Spending & Budget */}
       <section aria-label="Monthly spending">
-        <article className="surface-card rounded-3xl p-6">
+        <article className="surface-card rounded-3xl p-4 min-[390px]:p-6">
           <div className="flex items-center justify-between gap-3 mb-4">
-            <div>
+            <div className="min-w-0">
               <h2 className="title-2 text-[var(--text-primary)]">
                 Monthly Spending
               </h2>
@@ -282,10 +282,10 @@ export function HomeScreen({
             <button
               type="button"
               onClick={() => onNavigateTab("budgets")}
-              className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 caption-3 text-[var(--text-primary)] transition-apple hover:bg-[var(--bg-surface-hover)] active:scale-[0.97]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 caption-3 text-[var(--text-primary)] transition-apple hover:bg-[var(--bg-surface-hover)] active:scale-[0.97]"
             >
               {overallBudget ? "Manage" : "Set budget"}
-              <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
+              <ChevronRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
             </button>
           </div>
 
@@ -438,7 +438,7 @@ export function HomeScreen({
 
       {/* Spending Breakdown */}
       <section aria-label="Spending breakdown">
-        <article className="surface-card rounded-3xl p-6">
+        <article className="surface-card rounded-3xl p-4 min-[390px]:p-6">
           <div className="flex items-center justify-between gap-2 mb-4">
             <h2 className="title-2 text-[var(--text-primary)]">
               Spending Breakdown

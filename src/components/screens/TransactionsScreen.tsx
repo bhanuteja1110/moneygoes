@@ -144,8 +144,8 @@ export function TransactionsScreen({
   return (
     <div className="space-y-4">
       {/* Header */}
-      <header className="flex items-center justify-between gap-3">
-        <div>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
           <h1 className="heading-5 text-[var(--text-primary)]">Transactions</h1>
           <p className="caption-2 text-[var(--text-secondary)]">
             {viewMode === "completed"
@@ -158,7 +158,7 @@ export function TransactionsScreen({
         <div
           role="tablist"
           aria-label="Transaction status view"
-          className="inline-flex rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1"
+          className="inline-flex max-w-full shrink-0 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1"
         >
           <button
             type="button"
@@ -397,8 +397,8 @@ export function TransactionsScreen({
                 </div>
 
                 {filters.datePreset === "custom" && (
-                  <div className="mt-3 grid grid-cols-2 gap-3">
-                    <div>
+                  <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
+                    <div className="min-w-0">
                       <label
                         htmlFor="filter-start-date"
                         className="caption-4 block text-[var(--text-secondary)] mb-1"
@@ -415,10 +415,10 @@ export function TransactionsScreen({
                             startDate: e.target.value,
                           })
                         }
-                        className="body-3 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 text-[var(--text-primary)]"
+                        className="body-3 block w-full min-w-0 max-w-full min-h-10 appearance-none rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 text-[var(--text-primary)]"
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label
                         htmlFor="filter-end-date"
                         className="caption-4 block text-[var(--text-secondary)] mb-1"
@@ -435,7 +435,7 @@ export function TransactionsScreen({
                             endDate: e.target.value,
                           })
                         }
-                        className="body-3 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 text-[var(--text-primary)]"
+                        className="body-3 block w-full min-w-0 max-w-full min-h-10 appearance-none rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 text-[var(--text-primary)]"
                       />
                     </div>
                   </div>
@@ -549,7 +549,7 @@ export function TransactionsScreen({
       ) : (
         /* Scheduled Recurring Occurrences View */
         <div className="space-y-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <MonthSelector
               monthKey={selectedMonth}
               onChange={setSelectedMonth}
@@ -558,7 +558,7 @@ export function TransactionsScreen({
             <button
               type="button"
               onClick={onOpenRecurringManager}
-              className="min-h-10 rounded-xl bg-[var(--accent-primary)] px-3 py-2 text-[var(--accent-ink)] button-sm transition-apple hover:opacity-90 active:scale-[0.97]"
+              className="min-h-10 shrink-0 whitespace-nowrap rounded-xl bg-[var(--accent-primary)] px-3 py-2 text-[var(--accent-ink)] button-sm transition-apple hover:opacity-90 active:scale-[0.97]"
             >
               Manage rules
             </button>

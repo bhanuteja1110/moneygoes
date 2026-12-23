@@ -239,7 +239,7 @@ export function CategoryManagerSheet({
                 <p className="caption-4 text-[var(--text-secondary)] mb-1.5">
                   Icon
                 </p>
-                <div className="grid grid-cols-7 gap-1.5">
+                <div className="grid grid-cols-6 min-[375px]:grid-cols-7 gap-1.5">
                   {AVAILABLE_CATEGORY_ICONS.map((ic) => (
                     <button
                       key={ic}

@@ -132,23 +132,23 @@ export function AnalyticsScreen({ onOpenAdd }: AnalyticsScreenProps) {
 
       {/* Monthly Summary Strip */}
       <section aria-label="Monthly totals" className="grid grid-cols-3 gap-2">
-        <article className="surface-card rounded-2xl p-3 sm:p-4">
-          <p className="caption-4 text-[var(--text-secondary)]">Income</p>
-          <p className="title-3 sm:title-2 tabular-nums-money mt-1 text-[var(--semantic-income)] truncate">
+        <article className="surface-card min-w-0 rounded-2xl p-2.5 min-[390px]:p-3 sm:p-4">
+          <p className="caption-4 truncate text-[var(--text-secondary)]">Income</p>
+          <p className="body-4 min-[390px]:title-3 sm:title-2 tabular-nums-money mt-1 text-[var(--semantic-income)] truncate">
             {formatINR(summary.totalIncomePaise)}
           </p>
         </article>
 
-        <article className="surface-card rounded-2xl p-3 sm:p-4">
-          <p className="caption-4 text-[var(--text-secondary)]">Expenses</p>
-          <p className="title-3 sm:title-2 tabular-nums-money mt-1 text-[var(--text-primary)] truncate">
+        <article className="surface-card min-w-0 rounded-2xl p-2.5 min-[390px]:p-3 sm:p-4">
+          <p className="caption-4 truncate text-[var(--text-secondary)]">Expenses</p>
+          <p className="body-4 min-[390px]:title-3 sm:title-2 tabular-nums-money mt-1 text-[var(--text-primary)] truncate">
             {formatINR(summary.totalExpensesPaise)}
           </p>
         </article>
 
-        <article className="surface-card rounded-2xl p-3 sm:p-4">
-          <p className="caption-4 text-[var(--text-secondary)]">Savings</p>
-          <p className="title-3 sm:title-2 tabular-nums-money mt-1 text-[var(--text-primary)] truncate">
+        <article className="surface-card min-w-0 rounded-2xl p-2.5 min-[390px]:p-3 sm:p-4">
+          <p className="caption-4 truncate text-[var(--text-secondary)]">Savings</p>
+          <p className="body-4 min-[390px]:title-3 sm:title-2 tabular-nums-money mt-1 text-[var(--text-primary)] truncate">
             {formatINR(summary.savingsPaise)}
           </p>
         </article>
@@ -294,7 +294,7 @@ export function AnalyticsScreen({ onOpenAdd }: AnalyticsScreenProps) {
           {/* Weekly Spending Bar Chart */}
           {summary.totalExpensesPaise > 0 && (
             <section aria-label="Weekly spending">
-              <article className="surface-card rounded-3xl p-6">
+              <article className="surface-card rounded-3xl p-4 min-[390px]:p-6">
                 <div className="mb-4">
                   <h2 className="title-2 text-[var(--text-primary)]">
                     Weekly Spending
@@ -361,7 +361,7 @@ export function AnalyticsScreen({ onOpenAdd }: AnalyticsScreenProps) {
           {/* Category Breakdown Donut & Table */}
           {breakdown.length > 0 && (
             <section aria-label="Category spending breakdown">
-              <article className="surface-card rounded-3xl p-6">
+              <article className="surface-card rounded-3xl p-4 min-[390px]:p-6">
                 <div className="mb-4">
                   <h2 className="title-2 text-[var(--text-primary)]">
                     Category Breakdown
@@ -448,8 +448,8 @@ export function AnalyticsScreen({ onOpenAdd }: AnalyticsScreenProps) {
 
       {/* 6 Month Income vs Expenses Trend (always helpful across month boundaries) */}
       <section aria-label="Six month trend">
-        <article className="surface-card rounded-3xl p-6">
-          <div className="mb-4 flex items-center justify-between gap-2">
+        <article className="surface-card rounded-3xl p-4 min-[390px]:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="title-2 text-[var(--text-primary)]">
                 Six Month Comparison

@@ -37,7 +37,7 @@ export function BottomNav({
   return (
     <>
       {/* Always-accessible Floating Add Transaction Button */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-fab-safe z-30 mx-auto flex max-w-xl justify-end px-4">
+      <div className="pointer-events-none absolute inset-x-0 bottom-fab-safe z-30 mx-auto flex max-w-xl justify-end px-safe">
         <button
           type="button"
           onClick={onAddTransaction}
@@ -54,7 +54,7 @@ export function BottomNav({
         aria-label="Main navigation"
         className="relative z-30 shrink-0 w-full border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 backdrop-blur-xl pb-safe"
       >
-        <div className="mx-auto grid max-w-xl grid-cols-5 px-2 pt-1.5">
+        <div className="mx-auto grid max-w-xl grid-cols-5 px-nav-safe pt-1.5">
           {NAV_ITEMS.map(({ id, label, Icon }) => {
             const active = activeTab === id;
             return (
@@ -63,28 +63,28 @@ export function BottomNav({
                 type="button"
                 onClick={() => onSelectTab(id)}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 transition-apple active:scale-[0.95] focus-visible:ring-2 ${
+                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl py-1.5 transition-apple active:scale-[0.95] focus-visible:ring-2 ${
                   active
                     ? "text-[var(--text-primary)]"
                     : "text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]"
                 }`}
               >
                 <span
-                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-apple ${
+                  className={`flex h-7 w-10 min-[375px]:w-12 items-center justify-center rounded-full transition-apple ${
                     active ? "bg-[var(--bg-surface-secondary)]" : "bg-transparent"
                   }`}
                 >
                   <Icon
-                    className="h-5 w-5"
+                    className="h-5 w-5 shrink-0"
                     strokeWidth={active ? 2.2 : 1.7}
                   />
                 </span>
                 <span
-                  className={
+                  className={`max-w-full truncate tracking-tight min-[375px]:tracking-normal ${
                     active
                       ? "caption-3 text-[var(--text-primary)]"
                       : "caption-5 text-[var(--text-tertiary)]"
-                  }
+                  }`}
                 >
                   {label}
                 </span>

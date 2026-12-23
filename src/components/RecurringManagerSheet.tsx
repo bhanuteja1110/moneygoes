@@ -404,7 +404,7 @@ export function RecurringManagerSheet({
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="rec-amount"
                   className="caption-3 block text-[var(--text-secondary)] mb-1.5"
@@ -425,7 +425,7 @@ export function RecurringManagerSheet({
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="rec-frequency"
                   className="caption-3 block text-[var(--text-secondary)] mb-1.5"
@@ -449,8 +449,8 @@ export function RecurringManagerSheet({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
+              <div className="min-w-0">
                 <label
                   htmlFor="rec-category"
                   className="caption-3 block text-[var(--text-secondary)] mb-1.5"
@@ -471,7 +471,7 @@ export function RecurringManagerSheet({
                 </select>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="rec-payment"
                   className="caption-3 block text-[var(--text-secondary)] mb-1.5"
@@ -495,8 +495,8 @@ export function RecurringManagerSheet({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
+              <div className="min-w-0">
                 <label
                   htmlFor="rec-start"
                   className="caption-3 block text-[var(--text-secondary)] mb-1.5"
@@ -508,11 +508,11 @@ export function RecurringManagerSheet({
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="body-3 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                  className="body-3 block w-full min-w-0 max-w-full min-h-12 appearance-none rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="rec-end"
                   className="caption-3 block text-[var(--text-secondary)] mb-1.5"
@@ -524,7 +524,7 @@ export function RecurringManagerSheet({
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="body-3 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                  className="body-3 block w-full min-w-0 max-w-full min-h-12 appearance-none rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                 />
               </div>
             </div>

@@ -123,10 +123,15 @@ export function AppShell() {
         window.matchMedia("(display-mode: standalone)").matches;
 
       if (isStandalone) {
-        const isPortrait = window.innerHeight >= window.innerWidth;
-        const physicalH = isPortrait
-          ? Math.max(window.screen.height, window.screen.width)
-          : Math.min(window.screen.height, window.screen.width);
+        const angle =
+          typeof window.screen?.orientation?.angle === "number"
+            ? window.screen.orientation.angle
+            : 0;
+        const isLandscape =
+          Math.abs(angle) === 90 || window.innerWidth > window.screen.height * 0.85;
+        const physicalH = isLandscape
+          ? Math.min(window.screen.height, window.screen.width)
+          : Math.max(window.screen.height, window.screen.width);
         const targetH = Math.max(window.innerHeight, physicalH);
         document.documentElement.style.setProperty("--app-height", `${targetH}px`);
       } else {
@@ -203,7 +208,7 @@ export function AppShell() {
       >
         <main
           id="main-content"
-          className="mx-auto w-full max-w-xl px-4 pt-safe pb-nav-safe"
+          className="mx-auto w-full max-w-xl px-safe pt-safe pb-nav-safe"
         >
           {isLoading ? (
             <LoadingSkeleton />

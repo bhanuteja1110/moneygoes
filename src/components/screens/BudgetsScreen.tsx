@@ -213,9 +213,9 @@ export function BudgetsScreen() {
 
       {/* Overall Monthly Budget Card */}
       <section aria-label="Monthly budget">
-        <article className="surface-card rounded-3xl p-6">
+        <article className="surface-card rounded-3xl p-4 min-[390px]:p-6">
           <div className="flex items-start justify-between gap-3 mb-4">
-            <div>
+            <div className="min-w-0">
               <h2 className="title-2 text-[var(--text-primary)]">
                 Monthly Budget
               </h2>
@@ -228,7 +228,7 @@ export function BudgetsScreen() {
             <button
               type="button"
               onClick={openOverallEditor}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 caption-3 text-[var(--text-primary)] transition-apple hover:bg-[var(--bg-surface-hover)] active:scale-[0.97]"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 caption-3 text-[var(--text-primary)] transition-apple hover:bg-[var(--bg-surface-hover)] active:scale-[0.97]"
             >
               {overallBudget ? (
                 <>
@@ -248,26 +248,26 @@ export function BudgetsScreen() {
             overallProgress.isActiveForMonth ? (
               <div className="space-y-4">
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="surface-well rounded-2xl p-3">
-                    <p className="caption-5 text-[var(--text-secondary)]">Limit</p>
-                    <p className="body-4 tabular-nums-money mt-0.5 text-[var(--text-primary)]">
+                  <div className="surface-well min-w-0 rounded-2xl p-2.5 min-[390px]:p-3">
+                    <p className="caption-5 truncate text-[var(--text-secondary)]">Limit</p>
+                    <p className="body-4 tabular-nums-money mt-0.5 truncate text-[var(--text-primary)]">
                       {formatINR(overallProgress.limitPaise)}
                     </p>
                   </div>
-                  <div className="surface-well rounded-2xl p-3">
-                    <p className="caption-5 text-[var(--text-secondary)]">Spent</p>
-                    <p className="body-4 tabular-nums-money mt-0.5 text-[var(--text-primary)]">
+                  <div className="surface-well min-w-0 rounded-2xl p-2.5 min-[390px]:p-3">
+                    <p className="caption-5 truncate text-[var(--text-secondary)]">Spent</p>
+                    <p className="body-4 tabular-nums-money mt-0.5 truncate text-[var(--text-primary)]">
                       {formatINR(overallProgress.spentPaise)}
                     </p>
                   </div>
-                  <div className="surface-well rounded-2xl p-3">
-                    <p className="caption-5 text-[var(--text-secondary)]">
+                  <div className="surface-well min-w-0 rounded-2xl p-2.5 min-[390px]:p-3">
+                    <p className="caption-5 truncate text-[var(--text-secondary)]">
                       {overallProgress.remainingPaise >= 0
                         ? "Remaining"
                         : "Exceeded"}
                     </p>
                     <p
-                      className={`body-4 tabular-nums-money mt-0.5 ${
+                      className={`body-4 tabular-nums-money mt-0.5 truncate ${
                         overallProgress.remainingPaise < 0
                           ? "text-[var(--semantic-expense)]"
                           : "text-[var(--semantic-income)]"

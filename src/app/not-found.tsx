@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <main
       id="main-content"
-      className="flex min-h-[100dvh] items-center justify-center px-4 py-12"
+      className="flex h-[100dvh] w-full items-center justify-center overflow-y-auto px-4 py-12"
     >
       <section className="surface-card w-full max-w-md rounded-3xl p-8 text-center">
         <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)]">

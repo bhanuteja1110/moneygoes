@@ -228,7 +228,7 @@ export function SettingsScreen({
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
               onBlur={handleSaveName}
-              className="body-5 flex-1 min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+              className="body-3 flex-1 min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
             />
             {nameInput.trim() !== settings.userName && (
               <button
@@ -259,7 +259,7 @@ export function SettingsScreen({
                 });
                 showToast("Default payment method updated", "success");
               }}
-              className="body-5 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+              className="body-3 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
             >
               {PAYMENT_METHODS.map((pm) => (
                 <option key={pm.value} value={pm.value}>

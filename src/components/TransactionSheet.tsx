@@ -448,7 +448,7 @@ export function TransactionSheet({
                     setNewCatName(e.target.value);
                     setNewCatError(null);
                   }}
-                  className="body-5 w-full min-h-10 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+                  className="body-3 w-full min-h-10 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   {AVAILABLE_CATEGORY_ICONS.slice(0, 12).map((ic) => (
@@ -596,7 +596,7 @@ export function TransactionSheet({
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="body-4 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] transition-apple focus:border-[var(--border-strong)] focus:bg-[var(--bg-surface)] focus:outline-none"
+              className="body-2 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] transition-apple focus:border-[var(--border-strong)] focus:bg-[var(--bg-surface)] focus:outline-none"
             />
           </div>
 
@@ -616,7 +616,7 @@ export function TransactionSheet({
               placeholder="Add any extra context"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="body-5 w-full resize-none rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-apple focus:border-[var(--border-strong)] focus:bg-[var(--bg-surface)] focus:outline-none"
+              className="body-3 w-full resize-none rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-apple focus:border-[var(--border-strong)] focus:bg-[var(--bg-surface)] focus:outline-none"
             />
           </div>
         </form>

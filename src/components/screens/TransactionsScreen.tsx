@@ -217,7 +217,7 @@ export function TransactionsScreen({
                 onChange={(e) =>
                   onFiltersChange({ ...filters, search: e.target.value })
                 }
-                className="body-5 w-full min-h-12 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] pl-10 pr-9 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-apple focus:border-[var(--border-strong)] focus:outline-none"
+                className="body-3 w-full min-h-12 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] pl-10 pr-9 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-apple focus:border-[var(--border-strong)] focus:outline-none"
               />
               {filters.search && (
                 <button
@@ -253,7 +253,7 @@ export function TransactionsScreen({
           </div>
 
           {/* Quick Type Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto touch-pan-x no-scrollbar pb-1">
             {(["all", "expense", "income"] as const).map((t) => {
               const active = filters.type === t;
               return (
@@ -305,7 +305,7 @@ export function TransactionsScreen({
                     onChange={(e) =>
                       onFiltersChange({ ...filters, categoryId: e.target.value })
                     }
-                    className="body-5 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                    className="body-3 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                   >
                     <option value="all">All categories</option>
                     <optgroup label="Expenses">
@@ -346,7 +346,7 @@ export function TransactionsScreen({
                         paymentMethod: e.target.value as "all" | PaymentMethod,
                       })
                     }
-                    className="body-5 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                    className="body-3 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                   >
                     <option value="all">All methods</option>
                     {PAYMENT_METHODS.map((pm) => (
@@ -415,7 +415,7 @@ export function TransactionsScreen({
                             startDate: e.target.value,
                           })
                         }
-                        className="body-5 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 text-[var(--text-primary)]"
+                        className="body-3 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 text-[var(--text-primary)]"
                       />
                     </div>
                     <div>
@@ -435,7 +435,7 @@ export function TransactionsScreen({
                             endDate: e.target.value,
                           })
                         }
-                        className="body-5 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 text-[var(--text-primary)]"
+                        className="body-3 w-full min-h-10 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-1.5 text-[var(--text-primary)]"
                       />
                     </div>
                   </div>

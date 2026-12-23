@@ -51,7 +51,7 @@ export function BottomSheet({
     >
       {/* Backdrop */}
       <div
-        className="animate-backdrop-enter fixed inset-0 bg-black/45 backdrop-blur-sm"
+        className="animate-backdrop-enter fixed inset-0 touch-none bg-black/45 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -86,7 +86,7 @@ export function BottomSheet({
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto px-4 pb-4 sm:px-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain touch-pan-y px-4 pb-4 sm:px-6">
           {children}
         </div>
 

@@ -232,7 +232,7 @@ export function CategoryManagerSheet({
                   setName(e.target.value);
                   setError(null);
                 }}
-                className="body-4 w-full min-h-10 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+                className="body-2 w-full min-h-10 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
               />
 
               <div>

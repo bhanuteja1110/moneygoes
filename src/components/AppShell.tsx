@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import type {
   AppTab,
   Transaction,
@@ -63,6 +63,7 @@ export function AppShell() {
 
   const [activeTab, setActiveTab] = useState<AppTab>("home");
   const [filters, setFilters] = useState<TransactionFilters>(INITIAL_FILTERS);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   // Transaction Add/Edit Sheet
   const [txSheetOpen, setTxSheetOpen] = useState(false);
@@ -104,12 +105,37 @@ export function AppShell() {
     []
   );
 
-  // Scroll to top cleanly when switching tabs
+  // Scroll to top cleanly inside the locked native app viewport when switching tabs
   const handleSwitchTab = useCallback((tab: AppTab) => {
     setActiveTab(tab);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-    }
+    scrollContainerRef.current?.scrollTo({
+      top: 0,
+      behavior: "instant" as ScrollBehavior,
+    });
+  }, []);
+
+  // Lock iOS Safari pinch-to-zoom and multi-touch gesture zoom so the app sticks to screen like a native app
+  useEffect(() => {
+    const preventGesture = (e: Event) => {
+      e.preventDefault();
+    };
+    const preventMultiTouchZoom = (e: TouchEvent) => {
+      if (e.touches.length > 1) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("gesturestart", preventGesture, { passive: false });
+    document.addEventListener("gesturechange", preventGesture, { passive: false });
+    document.addEventListener("gestureend", preventGesture, { passive: false });
+    document.addEventListener("touchmove", preventMultiTouchZoom, { passive: false });
+
+    return () => {
+      document.removeEventListener("gesturestart", preventGesture);
+      document.removeEventListener("gesturechange", preventGesture);
+      document.removeEventListener("gestureend", preventGesture);
+      document.removeEventListener("touchmove", preventMultiTouchZoom);
+    };
   }, []);
 
   // Desktop keyboard shortcut: press "n" outside form inputs to quick-add transaction
@@ -143,62 +169,70 @@ export function AppShell() {
   ]);
 
   return (
-    <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="fixed inset-0 flex h-[100dvh] w-full flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <ToastBanner toast={toast} onDismiss={dismissToast} />
 
-      <main
-        id="main-content"
-        className="mx-auto w-full max-w-xl px-4 pt-safe pb-nav-safe"
+      <div
+        ref={scrollContainerRef}
+        className="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y"
+        style={{ WebkitOverflowScrolling: "touch" }}
       >
-        {isLoading ? (
-          <LoadingSkeleton />
-        ) : storageError ? (
-          <section className="surface-card rounded-3xl p-6 text-center space-y-4">
-            <h1 className="heading-6 text-[var(--text-primary)]">
-              Storage unavailable
-            </h1>
-            <p className="body-6 text-[var(--text-secondary)]">{storageError}</p>
-            <button
-              type="button"
-              onClick={() => void reloadData()}
-              className="min-h-10 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-[var(--accent-ink)] button-sm"
-            >
-              Try again
-            </button>
-          </section>
-        ) : (
-          <>
-            {activeTab === "home" && (
-              <HomeScreen
-                onOpenAdd={openAddTransaction}
-                onEditTransaction={openEditTransaction}
-                onNavigateTab={handleSwitchTab}
-                onSelectCategoryFilter={handleSelectCategoryFromHome}
-              />
-            )}
-            {activeTab === "transactions" && (
-              <TransactionsScreen
-                filters={filters}
-                onFiltersChange={setFilters}
-                onResetFilters={() => setFilters(INITIAL_FILTERS)}
-                onEditTransaction={openEditTransaction}
-                onOpenAdd={openAddTransaction}
-                onOpenRecurringManager={() => setRecurringSheetOpen(true)}
-              />
-            )}
-            {activeTab === "analytics" && (
-              <AnalyticsScreen onOpenAdd={openAddTransaction} />
-            )}
-            {activeTab === "budgets" && <BudgetsScreen />}
-            {activeTab === "settings" && (
-              <SettingsScreen
-                onOpenCategories={() => setCategoriesSheetOpen(true)}
-                onOpenRecurring={() => setRecurringSheetOpen(true)}
-              />
-            )}
-          </>
-        )}
-      </main>
+        <main
+          id="main-content"
+          className="mx-auto w-full max-w-xl px-4 pt-safe pb-nav-safe"
+        >
+          {isLoading ? (
+            <LoadingSkeleton />
+          ) : storageError ? (
+            <section className="surface-card rounded-3xl p-6 text-center space-y-4">
+              <h1 className="heading-6 text-[var(--text-primary)]">
+                Storage unavailable
+              </h1>
+              <p className="body-6 text-[var(--text-secondary)]">
+                {storageError}
+              </p>
+              <button
+                type="button"
+                onClick={() => void reloadData()}
+                className="min-h-10 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-[var(--accent-ink)] button-sm"
+              >
+                Try again
+              </button>
+            </section>
+          ) : (
+            <>
+              {activeTab === "home" && (
+                <HomeScreen
+                  onOpenAdd={openAddTransaction}
+                  onEditTransaction={openEditTransaction}
+                  onNavigateTab={handleSwitchTab}
+                  onSelectCategoryFilter={handleSelectCategoryFromHome}
+                />
+              )}
+              {activeTab === "transactions" && (
+                <TransactionsScreen
+                  filters={filters}
+                  onFiltersChange={setFilters}
+                  onResetFilters={() => setFilters(INITIAL_FILTERS)}
+                  onEditTransaction={openEditTransaction}
+                  onOpenAdd={openAddTransaction}
+                  onOpenRecurringManager={() => setRecurringSheetOpen(true)}
+                />
+              )}
+              {activeTab === "analytics" && (
+                <AnalyticsScreen onOpenAdd={openAddTransaction} />
+              )}
+              {activeTab === "budgets" && <BudgetsScreen />}
+              {activeTab === "settings" && (
+                <SettingsScreen
+                  onOpenCategories={() => setCategoriesSheetOpen(true)}
+                  onOpenRecurring={() => setRecurringSheetOpen(true)}
+                />
+              )}
+            </>
+          )}
+        </main>
+      </div>
 
       <BottomNav
         activeTab={activeTab}

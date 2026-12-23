@@ -522,7 +522,7 @@ export function BudgetsScreen() {
                   id="budget-category"
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="body-4 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                  className="body-2 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                 >
                   {unbudgetedCategories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -571,7 +571,7 @@ export function BudgetsScreen() {
               type="month"
               value={startMonth}
               onChange={(e) => setStartMonth(e.target.value)}
-              className="body-4 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+              className="body-2 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
             />
             <p className="caption-5 mt-1.5 text-[var(--text-tertiary)]">
               Applies from this month onward across month and year changes.

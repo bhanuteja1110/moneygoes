@@ -399,7 +399,7 @@ export function RecurringManagerSheet({
                   setTitle(e.target.value);
                   setError(null);
                 }}
-                className="body-4 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                className="body-2 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
               />
             </div>
 
@@ -421,7 +421,7 @@ export function RecurringManagerSheet({
                     setAmountRaw(e.target.value.replace(/[^0-9.,]/g, ""));
                     setError(null);
                   }}
-                  className="body-4 tabular-nums-money w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                  className="body-2 tabular-nums-money w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                 />
               </div>
 
@@ -438,7 +438,7 @@ export function RecurringManagerSheet({
                   onChange={(e) =>
                     setFrequency(e.target.value as RecurringFrequency)
                   }
-                  className="body-4 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                  className="body-2 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                 >
                   {RECURRING_FREQUENCIES.map((f) => (
                     <option key={f.value} value={f.value}>
@@ -461,7 +461,7 @@ export function RecurringManagerSheet({
                   id="rec-category"
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="body-4 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                  className="body-2 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                 >
                   {typedCategories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -484,7 +484,7 @@ export function RecurringManagerSheet({
                   onChange={(e) =>
                     setPaymentMethod(e.target.value as PaymentMethod)
                   }
-                  className="body-4 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                  className="body-2 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                 >
                   {PAYMENT_METHODS.map((pm) => (
                     <option key={pm.value} value={pm.value}>
@@ -508,7 +508,7 @@ export function RecurringManagerSheet({
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="body-5 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                  className="body-3 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                 />
               </div>
 
@@ -524,7 +524,7 @@ export function RecurringManagerSheet({
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="body-5 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                  className="body-3 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
                 />
               </div>
             </div>
@@ -543,7 +543,7 @@ export function RecurringManagerSheet({
                 placeholder="Account details or reminder note"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="body-5 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
+                className="body-3 w-full min-h-12 rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-primary)] focus:outline-none"
               />
             </div>
 

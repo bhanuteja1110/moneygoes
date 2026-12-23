@@ -193,7 +193,7 @@ export function HomeScreen({
                 Available Balance
               </p>
               <p
-                className={`heading-4 min-[375px]:heading-3 tabular-nums-money mt-2 truncate ${
+                className={`heading-5 min-[360px]:heading-4 min-[390px]:heading-3 tabular-nums-money mt-2 break-words ${
                   summary.availableBalancePaise < 0
                     ? "text-[var(--semantic-expense)]"
                     : "text-[var(--text-primary)]"
@@ -391,7 +391,7 @@ export function HomeScreen({
                 return (
                   <div
                     key={occ.key}
-                    className="surface-well flex items-center justify-between gap-3 rounded-2xl p-3"
+                    className="surface-well flex flex-wrap items-center justify-between gap-2.5 rounded-2xl p-3"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <CategoryBadge category={cat} size="sm" />

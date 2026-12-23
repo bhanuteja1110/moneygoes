@@ -187,7 +187,7 @@ export function AnalyticsScreen({ onOpenAdd }: AnalyticsScreenProps) {
               <p className="caption-4 text-[var(--text-secondary)]">
                 Compared to {formatShortMonthYear(comparison.previousMonthKey)}
               </p>
-              <div className="mt-1 flex items-baseline gap-2">
+              <div className="mt-1 flex flex-wrap items-baseline gap-2">
                 <p className="heading-5 tabular-nums-money text-[var(--text-primary)]">
                   {comparison.previousExpensePaise === 0
                     ? "New month"
@@ -249,7 +249,7 @@ export function AnalyticsScreen({ onOpenAdd }: AnalyticsScreenProps) {
           {/* Genuine Data-Driven Insights */}
           {insights.length > 0 && (
             <section aria-label="Financial insights">
-              <article className="surface-card rounded-3xl p-6 space-y-3">
+              <article className="surface-card rounded-3xl p-4 min-[390px]:p-6 space-y-3">
                 <div className="flex items-center gap-2">
                   <Lightbulb
                     className="h-4 w-4 text-[var(--text-secondary)]"
@@ -372,7 +372,7 @@ export function AnalyticsScreen({ onOpenAdd }: AnalyticsScreenProps) {
                 </div>
 
                 <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-2">
-                  <div className="mx-auto h-52 w-52">
+                  <div className="mx-auto h-44 w-44 min-[375px]:h-52 min-[375px]:w-52">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie

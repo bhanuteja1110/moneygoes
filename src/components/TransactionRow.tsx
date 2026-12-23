@@ -29,8 +29,8 @@ export function TransactionRow({
     <button
       type="button"
       onClick={() => onSelect(transaction)}
-      className={`group flex w-full items-center gap-3 rounded-2xl text-left transition-apple hover:bg-[var(--bg-surface-secondary)] active:scale-[0.99] focus-visible:ring-2 ${
-        compact ? "px-2 py-2" : "px-3 py-3"
+      className={`group flex w-full min-w-0 items-center gap-2.5 min-[375px]:gap-3 rounded-2xl text-left transition-apple hover:bg-[var(--bg-surface-secondary)] active:scale-[0.99] focus-visible:ring-2 ${
+        compact ? "px-2 py-2" : "px-2 min-[375px]:px-3 py-3"
       }`}
     >
       <CategoryBadge category={category} size="md" />

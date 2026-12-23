@@ -166,7 +166,7 @@ export function SettingsScreen({
       </header>
 
       {/* Appearance */}
-      <section aria-label="Appearance" className="surface-card rounded-3xl p-5 space-y-4">
+      <section aria-label="Appearance" className="surface-card rounded-3xl p-4 min-[390px]:p-5 space-y-4">
         <div>
           <h2 className="title-3 text-[var(--text-primary)]">Appearance</h2>
           <p className="caption-5 text-[var(--text-secondary)]">
@@ -194,14 +194,14 @@ export function SettingsScreen({
                 role="radio"
                 aria-checked={active}
                 onClick={() => handleThemeChange(id)}
-                className={`flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2 py-2 caption-3 transition-apple ${
+                className={`flex min-h-10 min-w-0 items-center justify-center gap-1 min-[360px]:gap-1.5 rounded-lg px-1.5 min-[360px]:px-2 py-2 caption-3 transition-apple ${
                   active
                     ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs border border-[var(--border-subtle)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" strokeWidth={2} />
-                {label}
+                <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+                <span className="truncate">{label}</span>
               </button>
             );
           })}
@@ -209,7 +209,7 @@ export function SettingsScreen({
       </section>
 
       {/* Personalization */}
-      <section aria-label="Personalization" className="surface-card rounded-3xl p-5 space-y-4">
+      <section aria-label="Personalization" className="surface-card rounded-3xl p-4 min-[390px]:p-5 space-y-4">
         <h2 className="title-3 text-[var(--text-primary)]">Personalization</h2>
 
         <div>
@@ -290,23 +290,23 @@ export function SettingsScreen({
         <button
           type="button"
           onClick={onOpenCategories}
-          className="flex w-full items-center justify-between gap-3 rounded-2xl p-3.5 text-left transition-apple hover:bg-[var(--bg-surface-secondary)] active:scale-[0.99]"
+          className="flex w-full min-w-0 items-center justify-between gap-3 rounded-2xl p-3 min-[390px]:p-3.5 text-left transition-apple hover:bg-[var(--bg-surface-secondary)] active:scale-[0.99]"
         >
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
               <FolderCog className="h-5 w-5" strokeWidth={1.75} />
             </span>
-            <div>
-              <p className="body-4 text-[var(--text-primary)]">
+            <div className="min-w-0">
+              <p className="body-4 truncate text-[var(--text-primary)]">
                 Manage categories
               </p>
-              <p className="caption-5 text-[var(--text-secondary)]">
+              <p className="caption-5 truncate text-[var(--text-secondary)]">
                 {categories.length} categories configured
               </p>
             </div>
           </div>
           <ChevronRight
-            className="h-4 w-4 text-[var(--text-tertiary)]"
+            className="h-4 w-4 shrink-0 text-[var(--text-tertiary)]"
             strokeWidth={2}
           />
         </button>
@@ -314,36 +314,36 @@ export function SettingsScreen({
         <button
           type="button"
           onClick={onOpenRecurring}
-          className="flex w-full items-center justify-between gap-3 rounded-2xl p-3.5 text-left transition-apple hover:bg-[var(--bg-surface-secondary)] active:scale-[0.99]"
+          className="flex w-full min-w-0 items-center justify-between gap-3 rounded-2xl p-3 min-[390px]:p-3.5 text-left transition-apple hover:bg-[var(--bg-surface-secondary)] active:scale-[0.99]"
         >
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
               <CalendarClock className="h-5 w-5" strokeWidth={1.75} />
             </span>
-            <div>
-              <p className="body-4 text-[var(--text-primary)]">
+            <div className="min-w-0">
+              <p className="body-4 truncate text-[var(--text-primary)]">
                 Manage recurring transactions
               </p>
-              <p className="caption-5 text-[var(--text-secondary)]">
+              <p className="caption-5 truncate text-[var(--text-secondary)]">
                 {activeRecurringCount} active{" "}
                 {activeRecurringCount === 1 ? "schedule" : "schedules"}
               </p>
             </div>
           </div>
           <ChevronRight
-            className="h-4 w-4 text-[var(--text-tertiary)]"
+            className="h-4 w-4 shrink-0 text-[var(--text-tertiary)]"
             strokeWidth={2}
           />
         </button>
       </section>
 
       {/* Data, Privacy & Backups */}
-      <section aria-label="Data and backup" className="surface-card rounded-3xl p-5 space-y-4">
+      <section aria-label="Data and backup" className="surface-card rounded-3xl p-4 min-[390px]:p-5 space-y-4">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--semantic-income-bg)] text-[var(--semantic-income)]">
             <ShieldCheck className="h-5 w-5" strokeWidth={1.85} />
           </span>
-          <div>
+          <div className="min-w-0">
             <h2 className="title-3 text-[var(--text-primary)]">
               Local storage and backup
             </h2>

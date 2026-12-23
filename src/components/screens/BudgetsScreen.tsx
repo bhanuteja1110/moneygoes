@@ -351,7 +351,7 @@ export function BudgetsScreen() {
       {/* Category Budgets Section */}
       <section aria-label="Category budgets" className="space-y-3">
         <div className="flex items-center justify-between gap-2 px-1">
-          <div>
+          <div className="min-w-0">
             <h2 className="title-2 text-[var(--text-primary)]">
               Category Budgets
             </h2>

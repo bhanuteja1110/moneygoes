@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import type {
   AppTab,
   Transaction,
@@ -63,7 +63,6 @@ export function AppShell() {
 
   const [activeTab, setActiveTab] = useState<AppTab>("home");
   const [filters, setFilters] = useState<TransactionFilters>(INITIAL_FILTERS);
-  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   // Transaction Add/Edit Sheet
   const [txSheetOpen, setTxSheetOpen] = useState(false);
@@ -105,44 +104,16 @@ export function AppShell() {
     []
   );
 
-  // Scroll to top cleanly inside the locked native app viewport when switching tabs
+  // Scroll to top cleanly when switching tabs
   const handleSwitchTab = useCallback((tab: AppTab) => {
     setActiveTab(tab);
-    scrollContainerRef.current?.scrollTo({
-      top: 0,
-      behavior: "instant" as ScrollBehavior,
-    });
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
   }, []);
 
-  // Lock iOS Safari pinch-to-zoom, multi-touch gesture zoom, and standalone full-screen height
+  // Lock iOS Safari pinch-to-zoom and multi-touch gesture zoom without forcing screen.height
   useEffect(() => {
-    const syncStandaloneHeight = () => {
-      const nav = window.navigator as Navigator & { standalone?: boolean };
-      const isStandalone =
-        nav.standalone === true ||
-        window.matchMedia("(display-mode: standalone)").matches;
-
-      if (isStandalone) {
-        const angle =
-          typeof window.screen?.orientation?.angle === "number"
-            ? window.screen.orientation.angle
-            : 0;
-        const isLandscape =
-          Math.abs(angle) === 90 || window.innerWidth > window.screen.height * 0.85;
-        const physicalH = isLandscape
-          ? Math.min(window.screen.height, window.screen.width)
-          : Math.max(window.screen.height, window.screen.width);
-        const targetH = Math.max(window.innerHeight, physicalH);
-        document.documentElement.style.setProperty("--app-height", `${targetH}px`);
-      } else {
-        document.documentElement.style.removeProperty("--app-height");
-      }
-    };
-
-    syncStandaloneHeight();
-    window.addEventListener("resize", syncStandaloneHeight);
-    window.addEventListener("orientationchange", syncStandaloneHeight);
-
     const preventGesture = (e: Event) => {
       e.preventDefault();
     };
@@ -158,8 +129,6 @@ export function AppShell() {
     document.addEventListener("touchmove", preventMultiTouchZoom, { passive: false });
 
     return () => {
-      window.removeEventListener("resize", syncStandaloneHeight);
-      window.removeEventListener("orientationchange", syncStandaloneHeight);
       document.removeEventListener("gesturestart", preventGesture);
       document.removeEventListener("gesturechange", preventGesture);
       document.removeEventListener("gestureend", preventGesture);
@@ -198,70 +167,64 @@ export function AppShell() {
   ]);
 
   return (
-    <div className="app-shell flex flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="min-h-[100dvh] w-full bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <ToastBanner toast={toast} onDismiss={dismissToast} />
 
-      <div
-        ref={scrollContainerRef}
-        className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y"
-        style={{ WebkitOverflowScrolling: "touch" }}
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-xl px-safe pt-safe pb-nav-safe"
       >
-        <main
-          id="main-content"
-          className="mx-auto w-full max-w-xl px-safe pt-safe pb-nav-safe"
-        >
-          {isLoading ? (
-            <LoadingSkeleton />
-          ) : storageError ? (
-            <section className="surface-card rounded-3xl p-6 text-center space-y-4">
-              <h1 className="heading-6 text-[var(--text-primary)]">
-                Storage unavailable
-              </h1>
-              <p className="body-6 text-[var(--text-secondary)]">
-                {storageError}
-              </p>
-              <button
-                type="button"
-                onClick={() => void reloadData()}
-                className="min-h-10 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-[var(--accent-ink)] button-sm"
-              >
-                Try again
-              </button>
-            </section>
-          ) : (
-            <>
-              {activeTab === "home" && (
-                <HomeScreen
-                  onOpenAdd={openAddTransaction}
-                  onEditTransaction={openEditTransaction}
-                  onNavigateTab={handleSwitchTab}
-                  onSelectCategoryFilter={handleSelectCategoryFromHome}
-                />
-              )}
-              {activeTab === "transactions" && (
-                <TransactionsScreen
-                  filters={filters}
-                  onFiltersChange={setFilters}
-                  onResetFilters={() => setFilters(INITIAL_FILTERS)}
-                  onEditTransaction={openEditTransaction}
-                  onOpenAdd={openAddTransaction}
-                  onOpenRecurringManager={() => setRecurringSheetOpen(true)}
-                />
-              )}
-              {activeTab === "analytics" && (
-                <AnalyticsScreen onOpenAdd={openAddTransaction} />
-              )}
-              {activeTab === "budgets" && <BudgetsScreen />}
-              {activeTab === "settings" && (
-                <SettingsScreen
-                  onOpenCategories={() => setCategoriesSheetOpen(true)}
-                  onOpenRecurring={() => setRecurringSheetOpen(true)}
-                />
-              )}
-            </>
-          )}
-        </main>
-      </div>
+        {isLoading ? (
+          <LoadingSkeleton />
+        ) : storageError ? (
+          <section className="surface-card rounded-3xl p-6 text-center space-y-4">
+            <h1 className="heading-6 text-[var(--text-primary)]">
+              Storage unavailable
+            </h1>
+            <p className="body-6 text-[var(--text-secondary)]">
+              {storageError}
+            </p>
+            <button
+              type="button"
+              onClick={() => void reloadData()}
+              className="min-h-10 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-[var(--accent-ink)] button-sm"
+            >
+              Try again
+            </button>
+          </section>
+        ) : (
+          <>
+            {activeTab === "home" && (
+              <HomeScreen
+                onOpenAdd={openAddTransaction}
+                onEditTransaction={openEditTransaction}
+                onNavigateTab={handleSwitchTab}
+                onSelectCategoryFilter={handleSelectCategoryFromHome}
+              />
+            )}
+            {activeTab === "transactions" && (
+              <TransactionsScreen
+                filters={filters}
+                onFiltersChange={setFilters}
+                onResetFilters={() => setFilters(INITIAL_FILTERS)}
+                onEditTransaction={openEditTransaction}
+                onOpenAdd={openAddTransaction}
+                onOpenRecurringManager={() => setRecurringSheetOpen(true)}
+              />
+            )}
+            {activeTab === "analytics" && (
+              <AnalyticsScreen onOpenAdd={openAddTransaction} />
+            )}
+            {activeTab === "budgets" && <BudgetsScreen />}
+            {activeTab === "settings" && (
+              <SettingsScreen
+                onOpenCategories={() => setCategoriesSheetOpen(true)}
+                onOpenRecurring={() => setRecurringSheetOpen(true)}
+              />
+            )}
+          </>
+        )}
+      </main>
 
       <BottomNav
         activeTab={activeTab}

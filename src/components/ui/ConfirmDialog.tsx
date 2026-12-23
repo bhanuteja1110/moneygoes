@@ -49,7 +49,7 @@ export function ConfirmDialog({
         onClick={() => !busy && onCancel()}
         aria-hidden="true"
       />
-      <div className="animate-dialog-enter relative z-10 w-full max-w-sm rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-2xl">
+      <div className="animate-dialog-enter relative z-10 max-h-[90dvh] w-full max-w-sm overflow-y-auto rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-5 min-[390px]:p-6 shadow-2xl">
         <h3
           id="confirm-dialog-title"
           className="heading-6 text-[var(--text-primary)] mb-2"
@@ -62,7 +62,7 @@ export function ConfirmDialog({
         >
           {description}
         </p>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-stretch gap-3">
           <button
             type="button"
             disabled={busy}
